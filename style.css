@@ -1,0 +1,192 @@
+/* Global Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #0b1120;
+    color: white;
+}
+
+/* Header */
+header {
+    background: #111c33;
+    padding: 25px 40px;
+    margin-left: 220px;
+    border-bottom: 1px solid #263653;
+}
+
+header h1 {
+    font-size: 32px;
+    color: #38bdf8;
+}
+
+header p {
+    color: #94a3b8;
+    margin-top: 5px;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    background: #111c33;
+    padding: 25px 15px;
+    min-height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    border-right: 1px solid #263b5c;
+}
+
+.sidebar h2 {
+    color: #38bdf8;
+    margin-bottom: 25px;
+}
+
+.sidebar a {
+    display: block;
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 15px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+}
+
+.sidebar a:hover {
+    background: #0284c7;
+    color: white;
+}
+
+/* Main Content */
+main {
+    margin-left: 240px;
+    margin-right: 20px;
+    padding: 40px 25px;
+}
+
+main h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+main > p {
+    color: #94a3b8;
+}
+
+/* Dashboard Cards */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 30px;
+}
+
+.card, .report, .speed-test, .map-section {
+    background: #17243b;
+    padding: 28px;
+    border-radius: 15px;
+    border: 1px solid #263b5c;
+    margin-top: 25px;
+}
+
+.card h3 {
+    color: #94a3b8;
+    margin-bottom: 18px;
+}
+
+.card p {
+    font-size: 27px;
+    font-weight: bold;
+    color: #38bdf8;
+}
+
+/* Forms */
+.report h2, .speed-test h2,
+.map-section h2 {
+    color: #38bdf8;
+    margin-bottom: 20px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    background: #0b1120;
+    color: white;
+    border: 1px solid #334155;
+    border-radius: 8px;
+}
+
+textarea {
+    height: 110px;
+}
+
+/* Buttons */
+button {
+    background: #0284c7;
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 8px;
+    margin-top: 18px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #0369a1;
+}
+
+/* Network Map */
+.map-section p {
+    color: #94a3b8;
+}
+
+#map {
+    height: 400px;
+    width: 100%;
+    border-radius: 15px;
+    margin-top: 20px;
+    z-index: 1;
+}
+
+/* Speed Test */
+.speed-test {
+    text-align: center;
+}
+
+#speedResult {
+    margin-top: 15px;
+    color: #94a3b8;
+}
+
+/* Responsive Design */
+@media (max-width: 700px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        min-height: auto;
+    }
+
+    header, main {
+        margin-left: 0;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        padding: 20px;
+    }
+}
+#map {
+    height: 400px;
+    width: 100%;
+    border-radius: 15px;
+    margin-top: 20px;
+    z-index: 1;
+}

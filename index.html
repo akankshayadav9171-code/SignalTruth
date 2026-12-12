@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SignalTruth - Campus Connectivity</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body><header>
+    <h1>SignalTruth</h1>
+    <p>Campus Connectivity Heatmap</p>
+</header>
+<aside class="sidebar">
+    <h2>Navigation</h2>
+
+    <a href="#">🏠 Dashboard</a>
+    <a href="#">🗺️ Network Map</a>
+    <a href="#">📊 Analytics</a>
+    <a href="#">📝 Issue Reports</a>
+    <a href="#">⚙️ Settings</a>
+</aside>
+<main>
+    <h2>Network Dashboard</h2>
+    <p>Monitor your campus internet connectivity.</p>
+
+    <div class="cards">
+        <div class="card">
+
+            <h3>Download Speed</h3>
+            <p id="download">-- Mbps</p>
+        </div>
+
+        <div class="card">
+            <h3>Upload Speed</h3>
+            <p id="upload">-- Mbps</p>
+        </div>
+
+        <div class="card">
+            <h3>Network Status</h3>
+            <p id="status">Checking...</p>
+        </div>
+    </div>
+
+    <section class="report">
+        <h2>Report Network Issue</h2>
+        <input type="text" id="location" placeholder="Enter campus location">
+
+<select id="provider">
+    <option value="">Select Network Provider</option>
+    <option value="Jio">Jio</option>
+    <option value="Airtel">Airtel</option>
+    <option value="Vi">Vi</option>
+    <option value="BSNL">BSNL</option>
+    <option value="Other">Other</option>
+</select>
+
+<textarea id="issue" placeholder="Describe network problem"></textarea>
+        <button onclick="reportIssue()">Submit Report</button>
+        <p id="message"></p>
+    </section>
+<section class="map-section">
+    <h2>Campus Network Map</h2>
+    <p>Explore network connectivity across campus.</p>
+<p>MAP TEST</p>
+    <div id="map"></div>
+</section>
+<h2>Submitted Network Reports</h2>
+<select id="providerFilter" onchange="loadReports()">
+    <option value="All">All Networks</option>
+    <option value="Jio">Jio</option>
+    <option value="Airtel">Airtel</option>
+    <option value="Vi">Vi</option>
+    <option value="BSNL">BSNL</option>
+    <option value="Other">Other</option>
+</select>
+<div id="reportsList">Loading reports...</div>
+</main><section class="speed-test">
+    <h2>Internet Speed Test</h2>
+    <button onclick="testSpeed()">Test My Internet Speed</button>
+    <p id="speedResult">Click to test your speed</p>
+</section>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+
+<script src="script.js"></script>
+</body>
+</html>
