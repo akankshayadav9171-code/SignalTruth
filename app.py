@@ -6,7 +6,7 @@ app = Flask(__name__)
 CORS(app)
 @app.route('/')
 def home():
-return send_from_directory('.',index.html')
+return send_from_directory('.','index.html')
 @app.route('/<path:filename>')
  def static_files(filename):
      return send_from_directory('.',filename)
