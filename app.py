@@ -4,12 +4,27 @@ from flask_cors import CORS
 
 app = Flask(__name__)
 CORS(app)
+
+
+# 1. Homepage
 @app.route('/')
 def home():
-return send_from_directory('.','index.html')
-@app.route('/<path:filename>')
- def static_files(filename):
-     return send_from_directory('.',filename)
+    return send_from_directory('.', 'index.html')
+
+
+# 2. CSS File
+@app.route('/style.css')
+def style():
+    return send_from_directory('.', 'style.css')
+
+
+# 3. JavaScript File
+@app.route('/script.js')
+def script():
+    return send_from_directory('.', 'script.js')
+
+
+# 4. Database Setup
 def init_db():
     conn = sqlite3.connect("signaltruth.db")
     cursor = conn.cursor()
@@ -24,7 +39,6 @@ def init_db():
         )
     """)
 
-    # Existing database mein provider column add karna
     cursor.execute("PRAGMA table_info(reports)")
     columns = [column[1] for column in cursor.fetchall()]
 
@@ -37,17 +51,20 @@ def init_db():
     conn.close()
 
 
+# 5. Submit Network Report
 @app.route('/report', methods=['POST'])
 def add_report():
-    data = request.get_json()
+    data = request.get_json(silent=True) or {}
 
     location = data.get('location')
     issue = data.get('issue')
     date = data.get('date')
     provider = data.get('provider', 'Other')
 
-    if not location or not issue:
-        return jsonify({"message": "Location and issue are required"}), 400
+    if not location or not issue or not date:
+        return jsonify({
+            "message": "Location, issue and date are required"
+        }), 400
 
     conn = sqlite3.connect("signaltruth.db")
     cursor = conn.cursor()
@@ -60,9 +77,12 @@ def add_report():
     conn.commit()
     conn.close()
 
-    return jsonify({"message": "Report submitted successfully!"})
+    return jsonify({
+        "message": "Report submitted successfully!"
+    })
 
 
+# 6. Load Submitted Reports
 @app.route('/reports', methods=['GET'])
 def get_reports():
     conn = sqlite3.connect("signaltruth.db")
@@ -75,6 +95,11 @@ def get_reports():
 
     return jsonify(rows)
 
+
+# 7. Initialize Database
 init_db()
+
+
+# 8. Run Application
 if __name__ == '__main__':
     app.run(debug=True)
