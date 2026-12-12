@@ -7,7 +7,9 @@ CORS(app)
 @app.route('/')
 def home():
 return send_from_directory('.',index.html')
-
+@app.route('/<path:filename>')
+ def static_files(filename):
+     return send_from_directory('.',filename)
 def init_db():
     conn = sqlite3.connect("signaltruth.db")
     cursor = conn.cursor()
